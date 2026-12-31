@@ -1,0 +1,13 @@
+{
+  "problem": "Problem:\n{problem}",
+  "update": "\n\nUpdate{marker}:\n{update}",
+  "footer": "\n\nShow your reasoning concisely. Put the final number in LaTeX using the \\boxed command.",
+  "markers": {
+    "No update": null,
+    "Active": " [Active]",
+    "Discarded": " [Discarded]",
+    "Unmarked": ""
+  },
+  "Q3": "raw + one newline",
+  "Q25": "apply_chat_template(user, add_generation_prompt=True)"
+}

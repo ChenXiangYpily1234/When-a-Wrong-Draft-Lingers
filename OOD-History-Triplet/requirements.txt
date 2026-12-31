@@ -1,0 +1,4 @@
+# Offline construction, grading, summaries and unit tests on Python 3.11
+numpy>=1.26.4,<3
+sympy==1.14.0
+pylatexenc==2.10

@@ -1,0 +1,17 @@
+{
+  "MPO":        {"reentry":1,"screen":"mixed_suffix","loss":"kl","guard":"default"},
+  "MPO-0":      {"reentry":0,"screen":"mixed_suffix","loss":"kl","guard":"default"},
+  "CrossQ":     {"reentry":0,"screen":"mixed_suffix","loss":"kl","guard":"default","cross_question":true},
+  "MPO-Mixed":  {"reentry":3,"screen":"mixed_suffix","loss":"kl","guard":"default"},
+  "MPO-Dense":  {"reentry":3,"screen":"all_groups","loss":"kl","guard":"default","layout":"balanced"},
+  "MPO-CE":     {"reentry":1,"screen":"mixed_suffix","loss":"ce","guard":"default"},
+  "MPO-0-CE":   {"reentry":0,"screen":"mixed_suffix","loss":"ce","guard":"default"},
+  "MPO-Sign":   {"reentry":1,"screen":"mixed_suffix","loss":"kl","guard":"sign"},
+  "MPO-PCGrad": {"reentry":1,"screen":"mixed_suffix","loss":"kl","guard":"pcgrad"},
+  "GRPO":       {"competitor":true},
+  "DAPO":       {"competitor":true},
+  "MRT":        {"competitor":true,"two_rounds":true},
+  "VinePPO":    {"competitor":true,"two_rounds":true},
+  "SCoRe":      {"competitor":true,"two_rounds":true},
+  "RISE":       {"competitor":true,"two_rounds":true}
+}

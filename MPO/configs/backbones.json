@@ -1,0 +1,38 @@
+{
+  "qwen3": {
+    "model": "Qwen/Qwen3-4B-Base",
+    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "eos": 151643,
+    "target_modules": ["down_proj","gate_proj","k_proj","o_proj","q_proj","up_proj","v_proj"],
+    "micro": 4,
+    "groups": 192,
+    "update_groups": 48,
+    "prompt": "a",
+    "lr": 0.00001,
+    "min_lr": 0.000001
+  },
+  "qwen25": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "eos": 151645,
+    "target_modules": ["down_proj","gate_proj","k_proj","o_proj","q_proj","up_proj","v_proj"],
+    "micro": 4,
+    "groups": 192,
+    "update_groups": 48,
+    "prompt": "a",
+    "lr": 0.00001,
+    "min_lr": 0.000001,
+    "competitors": {"groups":8,"update_groups":8,"micro":2,"prompt":"chat","lr":0.00003}
+  },
+  "phi4": {
+    "model": "microsoft/Phi-4-mini-instruct",
+    "eos":199999,
+    "target_modules": ["qkv_proj","o_proj","gate_up_proj","down_proj"],
+    "micro":2,
+    "groups":192,
+    "update_groups":192,
+    "prompt":"chat",
+    "lr":0.00003,
+    "min_lr":0.00003,
+    "lr_overrides":{"DAPO":0.000005,"RISE":0.0000005}
+  }
+}

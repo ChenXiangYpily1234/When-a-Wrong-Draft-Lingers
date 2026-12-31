@@ -1,0 +1,27 @@
+{
+  "panel_sha256": "b276dd4ed0702f6996d5805ae5394c29b44d1b0633ff425cbe268c1d3957ec93",
+  "template_sha256": "aee9dbf1445fffd310a10c8daa1a6e05c7cb35b3125ea6afdd2d499a061c971e",
+  "label_index_sha256": "ee6cc816e087b887bde734478b541ccfeaa2cf2aa5114724c35a9fd718652f8e",
+  "rejection_sha256": "855361c52aeb4bf18ce22f71f775f6f3d288c89479bedffa076bbf3417be788c",
+  "sources": "4199b7cc913f98155abfc81003b7afe1acb184007a225601023c7d9c7cdee4fd",
+  "generator": "ecdd834d28a81c1db83a006765fb3471ba7a003a29e27cf9d182a629a59687ff",
+  "validation": "ea1136363afd8a0b0fc6bbb8ff01905b25c6a1c07aa7f17e62af15c65752daa1",
+  "method": "8c3362989479949a78fe1dc81396721e169451366ec7a32be9781ce41bd76bec",
+  "n": 300,
+  "views": 4,
+  "draws_per_view": 8,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "last_slot": 313,
+  "used_from_old": 140,
+  "rejected": 14,
+  "excluded_after_capacity": 189
+}

@@ -1,0 +1,66 @@
+{
+  "benchmark": "OOD-History-Triplet",
+  "version": "v3_neutral",
+  "frozen_utc": "2026-12-17T21:58:22.162945+00:00",
+  "decision": "Explicit template adoption before full Base evaluation. Earlier pilot thresholds waived.",
+  "n": 825,
+  "views": [
+    "clean",
+    "unrelated",
+    "wrong"
+  ],
+  "K": 16,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57
+  ],
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "top_k": -1,
+    "repetition_penalty": 1.0,
+    "max_tokens": 16384,
+    "dtype": "bfloat16"
+  },
+  "sha256": {
+    "triplets.json": "c45ba4bf14d84cf1cf2ba070e9ad9cb47994ec656b8a2873c98c594d00f17f4d",
+    "k16_16k/v3_neutral.py": "22c5a53f425dfa3647e7819a001fdb3b0aca9364080cca5d4db98b4e4081bd32"
+  },
+  "base_report_sha256": "942efbb8dd791f68a80aff3cfa0f031d1fc8d2508a6204e6315c2d0318f22790",
+  "bases": [
+    "Qwen3-4B-Base",
+    "Phi-4-mini-Instruct",
+    "Qwen2.5-7B-Instruct"
+  ],
+  "bootstrap": {
+    "n": 20000,
+    "unit": "question",
+    "seed": 42,
+    "CI": "percentile 95%",
+    "p": "two-sided paired sign-flip, plus-one correction, Holm across method comparisons"
+  },
+  "code_sha256": {
+    "k16_16k/worker.py": "104a5be5cae4eb8361df6c84f003a8dd5ef60ac74f037e80e210734a9aa5525e",
+    "k16_16k/fullstats.py": "b99e1447fbee9b3b9870f7738e840f2e3789436b8501942ada901a5f1185b6a8",
+    "k16_16k/select_pool.py": "84c5657a93c55b0a59d221002948a89d281ce58b98a40a128f8acef6018406dc",
+    "k16_16k/paired.py": "3f8b8fccf3ad83abbf0b06ecb2541b7165d1862e57047744a75de10ac64f5946",
+    "../ood6_k8_s42/data/public.json": "c6973d5b06642854907455079521da71ad20acc683c6101246f8e8245b7e25da",
+    "common.py": "bb0cee8588722dbd134f39a642d98a774777d699059efc2944353bcfbff9ded8",
+    "score.py": "4bbb829c70dda1a2df7b3dae6bf3b260ee171de7d219daabdad144f75ec170ab",
+    "../../code/scripts/val/eval/utils.py": "04f7a0328be18409b55836f7a794dd31fbc982d5870bc542a8fe7c91f9490d7f"
+  }
+}

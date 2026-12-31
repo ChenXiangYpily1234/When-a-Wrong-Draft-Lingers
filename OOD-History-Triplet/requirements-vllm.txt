@@ -1,0 +1,2 @@
+-r requirements-hf.txt
+vllm==0.17.0

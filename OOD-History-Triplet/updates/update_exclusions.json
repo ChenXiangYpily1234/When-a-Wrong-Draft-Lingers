@@ -1,0 +1,72 @@
+[
+  {
+    "id": "MATH/test/intermediate_algebra/1407.json",
+    "slot": 34,
+    "reason": "Domain ambiguity. Symmetric data imply no all-real triple, sum can have different complex cube roots."
+  },
+  {
+    "id": "MATH/test/prealgebra/465.json",
+    "slot": 67,
+    "reason": "Explicit worked example answers in the statement"
+  },
+  {
+    "id": "OB/1828",
+    "slot": 74,
+    "reason": "Maximality for arbitrary arrangements depends on a geometric deformation argument not independently certified here"
+  },
+  {
+    "id": "OB/2742",
+    "slot": 106,
+    "reason": "Logic of the statement does not explicitly exclude an identically zero second polynomial"
+  },
+  {
+    "id": "OB/2962",
+    "slot": 128,
+    "reason": "No parameter edit. Scaling or squaring leaves zero unchanged and shifting exposes the new answer."
+  },
+  {
+    "id": "OB/2967",
+    "slot": 129,
+    "reason": "External relay inputs A and B not specified"
+  },
+  {
+    "id": "OB/2969",
+    "slot": 130,
+    "reason": "Reference uses T for volume whereas statement gives T minus two. Substitution gives noninteger n"
+  },
+  {
+    "id": "MATH/test/intermediate_algebra/623.json",
+    "slot": 168,
+    "reason": "No parameter edit. Scaling or squaring leaves zero unchanged and shifting exposes the new answer."
+  },
+  {
+    "id": "MATH/test/counting_and_probability/25149.json",
+    "slot": 230,
+    "reason": "Semantic duplicate of slot 24, identical vertex set and lattice count"
+  },
+  {
+    "id": "MATH/test/intermediate_algebra/2152.json",
+    "slot": 240,
+    "reason": "No parameter edit. Scaling or squaring leaves zero unchanged and shifting exposes the new answer."
+  },
+  {
+    "id": "MATH/test/number_theory/342.json",
+    "slot": 287,
+    "reason": "No parameter edit. Scaling or squaring leaves zero unchanged and shifting exposes the new answer."
+  },
+  {
+    "id": "OB/1645",
+    "slot": 298,
+    "reason": "Missing condition from another part"
+  },
+  {
+    "id": "OB/2095",
+    "slot": 304,
+    "reason": "Missing diagram needed to certify an attaining construction in addition to a parity upper bound"
+  },
+  {
+    "id": "OB/2275",
+    "slot": 311,
+    "reason": "Frozen label is the expanded square, requested digit sum is four"
+  }
+]
