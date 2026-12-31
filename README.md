@@ -1,59 +1,79 @@
-# When a Wrong Draft Lingers
-## Markov-Consistent Policy Optimization for LLM Reasoning
+<h1 align="center">When a Wrong Draft Lingers</h1>
+<p align="center"><strong>Markov-Consistent Policy Optimization for LLM Reasoning</strong></p>
+<p align="center">
+  <a href="MPO/"><strong>Training &amp; Inference</strong></a> ·
+  <a href="OOD-History-Triplet/"><strong>Benchmark</strong></a> ·
+  <a href="#main-results"><strong>Results</strong></a> ·
+  <a href="#quick-start"><strong>Quick Start</strong></a>
+</p>
 
-Can a model ignore a failed draft once it has a valid working state? On 825 matched problems, MPO improves accuracy after a wrong draft over GRPO on all three backbones.
+**Can a model ignore a wrong draft once it has the right information?** A model can recover the correct roots, 1 and 2, yet still answer 6 because an earlier draft summed the transformed values, 2 and 4. We test this failure by holding the problem and working state fixed and changing only the draft.
 
-[Training and inference](MPO/) · [OOD-History-Triplet](OOD-History-Triplet/) · [Results CSV](MPO/replay/table1.csv) · [Result provenance](MPO/docs/AUDIT.md)
+> On 825 matched problems, MPO improves Wrong accuracy over GRPO by **4.48 percentage points** on Phi-4-mini, **17.34** on Qwen3-4B and **15.71** on Qwen2.5-7B using the archived results.
 
-### Why discarded drafts matter
+## Why drafts matter
 
 <p align="center"><img src="figures/motivation.png" width="540" alt="A model repeats a discarded sum of 6 despite a corrected state giving roots 1 and 2."></p>
 
-**Figure 1.** The correct roots sum to 3. The earlier draft can still steer the model toward 6.
+<p align="center"><em>Figure 1. A discarded calculation can still influence the final answer.</em></p>
 
-### How MPO trains
+## How MPO works
+
+MPO pairs a successful attempt with a failed draft for the same problem. It trains the model to make consistent predictions from the same working state across different histories. On Qwen, the model revisits the problem and working state without seeing the failed draft again.
 
 ![MPO training on Qwen](figures/method.png)
 
-**Figure 2.** MPO pairs successful and failed attempts on the same problem, encourages consistent predictions across histories, and reuses working states without the failed draft.
+<p align="center"><em>Figure 2. Pairing attempts, matching predictions and revisiting working states on Qwen.</em></p>
 
-### Table 1. Recovery and single-turn performance
+## Main results
 
-Scores are Avg@16 (%) except for Wrong Pass@16. G_sem is Unrelated minus Wrong in percentage points, computed before rounding. Math Avg weights the four math benchmarks equally.
+**Table 1. Recovery on OOD-History-Triplet and single-turn performance** · [Download CSV](MPO/replay/table1.csv)
 
-| Model | Policy | Clean | Unrelated | Wrong | G_sem ↓ | Wrong Pass@16 | MATH-500 | Minerva Math | OlympiadBench | AIME 24–25 | Math Avg | GPQA-Diamond |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Phi-4-mini-Instruct | Base | 37.83 | 37.37 | 27.42 | 9.95 | 59.03 | 52.95 | 20.08 | 25.07 | 5.62 | 25.93 | 23.67 |
-|  | GRPO | 41.24 | 38.67 | 27.06 | 11.61 | 57.09 | 59.99 | 21.85 | 26.62 | 6.35 | 28.70 | 26.26 |
-|  | DAPO | 40.70 | 39.18 | 27.54 | 11.64 | 58.06 | 61.04 | 22.22 | 27.33 | 5.42 | 29.00 | 25.63 |
-|  | MRT | 37.85 | 37.97 | 27.12 | 10.85 | 58.42 | 54.15 | 19.49 | 24.99 | 5.10 | 25.93 | 21.97 |
-|  | VinePPO | 40.43 | 39.25 | 28.00 | 11.25 | 58.18 | 58.25 | 20.54 | 26.87 | 6.67 | 28.08 | 23.71 |
-|  | SCoRe | 40.73 | 37.90 | 27.50 | 10.40 | 58.79 | 58.31 | 21.74 | 26.49 | 5.73 | 28.07 | 23.90 |
-|  | **MPO** | 39.93 | 39.08 | 31.54 | 7.54 | 62.18 | 61.06 | 22.43 | 27.83 | 5.94 | 29.31 | 23.99 |
-| Qwen3-4B-Base | Base | 49.83 | 31.09 | 23.00 | 8.09 | 54.42 | 67.39 | 24.61 | 30.84 | 8.23 | 32.77 | 16.35 |
-|  | GRPO | 55.11 | 28.39 | 21.52 | 6.86 | 50.18 | 75.51 | 31.11 | 39.00 | 11.35 | 39.25 | 19.26 |
-|  | DAPO | 54.92 | 23.20 | 17.83 | 5.36 | 44.48 | 75.38 | 31.50 | 38.97 | 11.04 | 39.22 | 21.46 |
-|  | MRT | 53.42 | 30.76 | 23.22 | 7.54 | 52.61 | 74.31 | 29.14 | 36.52 | 9.38 | 37.34 | 18.88 |
-|  | VinePPO | 54.04 | 26.82 | 21.89 | 4.92 | 51.15 | 74.56 | 29.71 | 37.38 | 10.42 | 38.02 | 17.99 |
-|  | SCoRe | 52.48 | 34.38 | 24.14 | 10.23 | 52.61 | 72.92 | 28.47 | 35.91 | 9.06 | 36.59 | 21.15 |
-|  | **MPO** | 56.25 | 36.70 | 38.86 | -2.16 | 65.82 | 75.91 | 32.77 | 38.37 | 11.25 | 39.57 | 24.12 |
-| Qwen2.5-7B-Instruct | Base | 53.97 | 51.83 | 35.97 | 15.86 | 59.27 | 74.86 | 30.15 | 37.51 | 10.00 | 38.13 | 32.17 |
-|  | GRPO | 54.14 | 51.98 | 34.80 | 17.18 | 57.94 | 74.41 | 31.25 | 37.91 | 9.69 | 38.32 | 32.48 |
-|  | DAPO | 53.37 | 51.10 | 34.45 | 16.64 | 57.58 | 74.24 | 31.02 | 37.36 | 9.38 | 38.00 | 33.59 |
-|  | MRT | 53.16 | 51.19 | 34.76 | 16.43 | 59.15 | 73.70 | 30.08 | 37.15 | 10.52 | 37.86 | 33.05 |
-|  | VinePPO | 53.29 | 51.48 | 38.30 | 13.18 | 60.36 | 73.85 | 31.27 | 36.06 | 10.31 | 37.87 | 31.66 |
-|  | SCoRe | 53.86 | 51.96 | 35.60 | 16.36 | 60.73 | 74.62 | 31.46 | 37.30 | 9.06 | 38.11 | 35.13 |
-|  | **MPO** | 54.33 | 52.86 | 50.51 | 2.36 | 73.45 | 75.53 | 30.54 | 38.22 | 9.06 | 38.34 | 32.80 |
+Each problem appears with no draft (**Clean**), a failed draft from another problem (**Unrelated**) and a failed draft for the same problem (**Wrong**). Within each model, **bold** marks the best score and <ins>underline</ins> marks the runner-up.
 
-The Qwen3-4B MPO row uses the archived Wrong score of **38.86%**. Re-evaluation yielded **38.66%**. See the [audit notes](MPO/docs/AUDIT.md) for details.
+<table>
+<thead>
+<tr><th rowspan="2">Model</th><th rowspan="2">Policy</th><th colspan="5">OOD-History-Triplet</th><th colspan="5">Single-turn math</th><th>OOD science</th></tr>
+<tr><th>Clean ↑</th><th>Unrelated ↑</th><th>Wrong ↑</th><th>G<sub>sem</sub> ↓</th><th>Wrong<br>Pass@16 ↑</th><th>MATH-500 ↑</th><th>Minerva<br>Math ↑</th><th>Olympiad<br>Bench ↑</th><th>AIME<br>2024–25 ↑</th><th>Math<br>Avg ↑</th><th>GPQA-<br>Diamond ↑</th></tr>
+</thead>
+<tbody>
+<tr><th rowspan="7">Phi-4-mini-Instruct</th><td>Base</td><td align="right">37.83</td><td align="right">37.37</td><td align="right">27.42</td><td align="right"><ins>9.95</ins></td><td align="right"><ins>59.03</ins></td><td align="right">52.95</td><td align="right">20.08</td><td align="right">25.07</td><td align="right">5.62</td><td align="right">25.93</td><td align="right">23.67</td></tr>
+<tr><td>GRPO</td><td align="right"><strong>41.24</strong></td><td align="right">38.67</td><td align="right">27.06</td><td align="right">11.61</td><td align="right">57.09</td><td align="right">59.99</td><td align="right">21.85</td><td align="right">26.62</td><td align="right"><ins>6.35</ins></td><td align="right">28.70</td><td align="right"><strong>26.26</strong></td></tr>
+<tr><td>DAPO</td><td align="right">40.70</td><td align="right"><ins>39.18</ins></td><td align="right">27.54</td><td align="right">11.64</td><td align="right">58.06</td><td align="right"><ins>61.04</ins></td><td align="right"><ins>22.22</ins></td><td align="right"><ins>27.33</ins></td><td align="right">5.42</td><td align="right"><ins>29.00</ins></td><td align="right"><ins>25.63</ins></td></tr>
+<tr><td>MRT</td><td align="right">37.85</td><td align="right">37.97</td><td align="right">27.12</td><td align="right">10.85</td><td align="right">58.42</td><td align="right">54.15</td><td align="right">19.49</td><td align="right">24.99</td><td align="right">5.10</td><td align="right">25.93</td><td align="right">21.97</td></tr>
+<tr><td>VinePPO</td><td align="right">40.43</td><td align="right"><strong>39.25</strong></td><td align="right"><ins>28.00</ins></td><td align="right">11.25</td><td align="right">58.18</td><td align="right">58.25</td><td align="right">20.54</td><td align="right">26.87</td><td align="right"><strong>6.67</strong></td><td align="right">28.08</td><td align="right">23.71</td></tr>
+<tr><td>SCoRe</td><td align="right"><ins>40.73</ins></td><td align="right">37.90</td><td align="right">27.50</td><td align="right">10.40</td><td align="right">58.79</td><td align="right">58.31</td><td align="right">21.74</td><td align="right">26.49</td><td align="right">5.73</td><td align="right">28.07</td><td align="right">23.90</td></tr>
+<tr><th>MPO (Ours)</th><td align="right">39.93</td><td align="right">39.08</td><td align="right"><strong>31.54</strong></td><td align="right"><strong>7.54</strong></td><td align="right"><strong>62.18</strong></td><td align="right"><strong>61.06</strong></td><td align="right"><strong>22.43</strong></td><td align="right"><strong>27.83</strong></td><td align="right">5.94</td><td align="right"><strong>29.31</strong></td><td align="right">23.99</td></tr>
+<tr><th rowspan="7">Qwen3-4B-Base</th><td>Base</td><td align="right">49.83</td><td align="right">31.09</td><td align="right">23.00</td><td align="right">8.09</td><td align="right"><ins>54.42</ins></td><td align="right">67.39</td><td align="right">24.61</td><td align="right">30.84</td><td align="right">8.23</td><td align="right">32.77</td><td align="right">16.35</td></tr>
+<tr><td>GRPO</td><td align="right"><ins>55.11</ins></td><td align="right">28.39</td><td align="right">21.52</td><td align="right">6.86</td><td align="right">50.18</td><td align="right"><ins>75.51</ins></td><td align="right">31.11</td><td align="right"><strong>39.00</strong></td><td align="right"><strong>11.35</strong></td><td align="right"><ins>39.25</ins></td><td align="right">19.26</td></tr>
+<tr><td>DAPO</td><td align="right">54.92</td><td align="right">23.20</td><td align="right">17.83</td><td align="right">5.36</td><td align="right">44.48</td><td align="right">75.38</td><td align="right"><ins>31.50</ins></td><td align="right"><ins>38.97</ins></td><td align="right">11.04</td><td align="right">39.22</td><td align="right"><ins>21.46</ins></td></tr>
+<tr><td>MRT</td><td align="right">53.42</td><td align="right">30.76</td><td align="right">23.22</td><td align="right">7.54</td><td align="right">52.61</td><td align="right">74.31</td><td align="right">29.14</td><td align="right">36.52</td><td align="right">9.38</td><td align="right">37.34</td><td align="right">18.88</td></tr>
+<tr><td>VinePPO</td><td align="right">54.04</td><td align="right">26.82</td><td align="right">21.89</td><td align="right"><ins>4.92</ins></td><td align="right">51.15</td><td align="right">74.56</td><td align="right">29.71</td><td align="right">37.38</td><td align="right">10.42</td><td align="right">38.02</td><td align="right">17.99</td></tr>
+<tr><td>SCoRe</td><td align="right">52.48</td><td align="right"><ins>34.38</ins></td><td align="right"><ins>24.14</ins></td><td align="right">10.23</td><td align="right">52.61</td><td align="right">72.92</td><td align="right">28.47</td><td align="right">35.91</td><td align="right">9.06</td><td align="right">36.59</td><td align="right">21.15</td></tr>
+<tr><th>MPO (Ours)</th><td align="right"><strong>56.25</strong></td><td align="right"><strong>36.70</strong></td><td align="right"><strong>38.86</strong></td><td align="right"><strong>-2.16</strong></td><td align="right"><strong>65.82</strong></td><td align="right"><strong>75.91</strong></td><td align="right"><strong>32.77</strong></td><td align="right">38.37</td><td align="right"><ins>11.25</ins></td><td align="right"><strong>39.57</strong></td><td align="right"><strong>24.12</strong></td></tr>
+<tr><th rowspan="7">Qwen2.5-7B-Instruct</th><td>Base</td><td align="right">53.97</td><td align="right">51.83</td><td align="right">35.97</td><td align="right">15.86</td><td align="right">59.27</td><td align="right"><ins>74.86</ins></td><td align="right">30.15</td><td align="right">37.51</td><td align="right">10.00</td><td align="right">38.13</td><td align="right">32.17</td></tr>
+<tr><td>GRPO</td><td align="right"><ins>54.14</ins></td><td align="right"><ins>51.98</ins></td><td align="right">34.80</td><td align="right">17.18</td><td align="right">57.94</td><td align="right">74.41</td><td align="right">31.25</td><td align="right"><ins>37.91</ins></td><td align="right">9.69</td><td align="right"><ins>38.32</ins></td><td align="right">32.48</td></tr>
+<tr><td>DAPO</td><td align="right">53.37</td><td align="right">51.10</td><td align="right">34.45</td><td align="right">16.64</td><td align="right">57.58</td><td align="right">74.24</td><td align="right">31.02</td><td align="right">37.36</td><td align="right">9.38</td><td align="right">38.00</td><td align="right"><ins>33.59</ins></td></tr>
+<tr><td>MRT</td><td align="right">53.16</td><td align="right">51.19</td><td align="right">34.76</td><td align="right">16.43</td><td align="right">59.15</td><td align="right">73.70</td><td align="right">30.08</td><td align="right">37.15</td><td align="right"><strong>10.52</strong></td><td align="right">37.86</td><td align="right">33.05</td></tr>
+<tr><td>VinePPO</td><td align="right">53.29</td><td align="right">51.48</td><td align="right"><ins>38.30</ins></td><td align="right"><ins>13.18</ins></td><td align="right">60.36</td><td align="right">73.85</td><td align="right"><ins>31.27</ins></td><td align="right">36.06</td><td align="right"><ins>10.31</ins></td><td align="right">37.87</td><td align="right">31.66</td></tr>
+<tr><td>SCoRe</td><td align="right">53.86</td><td align="right">51.96</td><td align="right">35.60</td><td align="right">16.36</td><td align="right"><ins>60.73</ins></td><td align="right">74.62</td><td align="right"><strong>31.46</strong></td><td align="right">37.30</td><td align="right">9.06</td><td align="right">38.11</td><td align="right"><strong>35.13</strong></td></tr>
+<tr><th>MPO (Ours)</th><td align="right"><strong>54.33</strong></td><td align="right"><strong>52.86</strong></td><td align="right"><strong>50.51</strong></td><td align="right"><strong>2.36</strong></td><td align="right"><strong>73.45</strong></td><td align="right"><strong>75.53</strong></td><td align="right">30.54</td><td align="right"><strong>38.22</strong></td><td align="right">9.06</td><td align="right"><strong>38.34</strong></td><td align="right">32.80</td></tr>
+</tbody>
+</table>
 
-### Reproduce the table offline
+Scores are Avg@16 (%) unless marked Pass@16. G<sub>sem</sub> is Unrelated minus Wrong in percentage points, calculated before rounding. Math Avg gives equal weight to the four math benchmarks. Qwen2.5-7B uses K₃-clipped GRPO (−15 to 15).
 
-With the [code dependencies](MPO/README.md) installed, run the following from the repository root.
+> [!NOTE]
+> Qwen3-4B MPO scored **38.86%** on Wrong in the archive and **38.66%** on re-evaluation. Table 1 uses the archived score. [Read the provenance notes](MPO/docs/AUDIT.md).
+
+## Quick start
+
+With the [environment set up](MPO/README.md#environment), run these commands from the repository root to reproduce all 21 rows from archived counts without loading a model.
 
 ```bash
 cd MPO
 python replay_table.py
 ```
 
-This recomputes the table from archived question-level counts. For fresh evaluations, see the [benchmark instructions](OOD-History-Triplet/README.md) and [data card](OOD-History-Triplet/DATA_CARD.md).
+- **Train or evaluate** with the [training and inference guide](MPO/README.md) and [method configurations](MPO/docs/METHODS.md).
+- **Run the benchmark** using the [evaluation guide](OOD-History-Triplet/README.md) and [data card](OOD-History-Triplet/DATA_CARD.md).
